@@ -61,7 +61,7 @@ CREATE TABLE `categories` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `cate_name` (`cate_name`),
   UNIQUE KEY `cate_code` (`cate_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -73,7 +73,7 @@ LOCK TABLES `categories` WRITE;
 /*!40000 ALTER TABLE `categories` DISABLE KEYS */;
 INSERT INTO `categories` VALUES
 (1,'无标识/战区退役资产','unmarked'),
-(2,'次世代高精尖战术型号','nextgen');
+(3,'装甲车','114514');
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -92,7 +92,7 @@ CREATE TABLE `news` (
   `content` text NOT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -102,6 +102,11 @@ CREATE TABLE `news` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `news` WRITE;
 /*!40000 ALTER TABLE `news` DISABLE KEYS */;
+INSERT INTO `news` VALUES
+(2,'[监测预警] 北极圈数据链路异常','监测到北极圈内存在高强度电磁干扰，导致部分早期预警基站失联。经技术溯源，该区域疑似存在非法深海钻探活动，引发了局部区域的能量波动。已自动切换至冗余通信卫星链，请求相关代理加强该区域频谱监视','2026-05-30 11:23:59'),
+(3,'[战况速递] 中东缓冲区防线波动','红海峡谷区域发生零星火力交火，多台自动化防御哨塔离线。交战双方动用了干扰无人机群，导致战区空域信息极度碎片化。SHADOW_NET 已调整该区域的战术物资补给优先级，确保“EMP干扰发射器”能优先运抵安全地带。','2026-05-30 11:24:26'),
+(4,'[动态更新] 东欧战区后勤重构完毕','东欧工业带防御系统已完成重构。现有库存中的“重组式自动战术步枪”已下发至核心作战单位，旨在应对复杂巷战需求。监测显示，当地地面单位正在进行大规模的频率跳变演练，确保战术通信不被敌方解析。','2026-05-30 11:24:38'),
+(5,'[深渊简报] 远东地缘缓冲区态势评估','远东边界区域近期出现不明来源的动力装甲信号。地表温度显示多处地下设施出现异常热源。建议当地合作伙伴审视现有防务协议，若有必要，应提前启用地下防御阵列的二级供能储备。','2026-05-30 11:24:50');
 /*!40000 ALTER TABLE `news` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -135,9 +140,6 @@ CREATE TABLE `products` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `products` WRITE;
 /*!40000 ALTER TABLE `products` DISABLE KEYS */;
-INSERT INTO `products` VALUES
-(1,1,'重组式自动战术步枪 RE-MK47','无识别码','移除了出厂流水号与出产国钢印，进行深度抗磨损涂层处理。','2026-05-29 09:37:04',NULL),
-(2,2,'定向电磁干扰发射器 EMP-X1','新型原型','中东前沿实验室轻量化成果，针对无人机蜂群提供长达30分钟的区域频段阻断。','2026-05-29 09:37:04',NULL);
 /*!40000 ALTER TABLE `products` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -188,4 +190,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-05-30 17:48:49
+-- Dump completed on 2026-05-31 20:54:09
