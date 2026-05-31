@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台资产重构配置 | SHADOW NET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { cyberDark: '#060608', cyberPanel: '#0f0f14', cyberNeon: '#00ff66', cyberWarn: '#ff3333' } } }
+        }
+    </script>
+</head>
+
+<body class="bg-cyberDark text-gray-200 font-mono min-h-screen">
+
+    <nav
+        class="bg-cyberPanel border-b border-zinc-800 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="text-sm font-black text-cyberNeon tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-gears animate-spin text-xs"></i> SHADOW_NET // 资产重构矩阵
+        </div>
+        <div class="flex flex-wrap items-center gap-6 text-xs font-bold">
+            <a href="/admin/dashboard" class="text-zinc-400 hover:text-cyberNeon transition-colors"><i
+                    class="fa-solid fa-clipboard-list mr-1"></i> 工单响应调度</a>
+            <a href="/admin/content" class="text-cyberNeon underline"><i class="fa-solid fa-database mr-1"></i>
+                核心资产CRUD</a>
+            <a href="/"
+                class="text-cyberWarn border border-cyberWarn/30 px-2.5 py-1 rounded bg-red-950/10 hover:bg-cyberWarn hover:text-black transition-all duration-150"><i
+                    class="fa-solid fa-power-off mr-1"></i> 断开信道</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-12 space-y-16">
+
+        <div class="border-l-4 border-cyberNeon pl-6">
+            <h1 class="text-xl font-black text-white tracking-[0.2em] uppercase">// 资产重构矩阵 .ADMIN_CONTROL</h1>
+            <p class="text-[10px] text-zinc-600 mt-2 font-mono uppercase tracking-widest italic">Inventory & Content
+                Logic Management</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+
+            <div class="space-y-8">
+                <h3 class="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em]">// [A] 分类节点</h3>
+                <form action="/admin/category/add" method="POST" class="space-y-4">
+                    <input type="text" name="cate_name" placeholder="分类名称"
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white focus:border-cyberNeon transition-all outline-none">
+                    <input type="text" name="cate_code" placeholder="代号代码"
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white focus:border-cyberNeon transition-all outline-none">
+                    <button
+                        class="w-full border border-cyberNeon text-cyberNeon py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-cyberNeon hover:text-black transition-all">新增分类</button>
+
+                </form>
+                <!-- 新增：已分类节点列表展示区 -->
+                <div class="mt-8 border-t border-zinc-800 pt-6">
+                    <h4 class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-4">当前存量分类节点</h4>
+                    <ul class="space-y-2">
+                        {% for c in categories %}
+                        <li
+                            class="bg-zinc-950 border-l-2 border-zinc-700 p-3 flex justify-between items-center text-xs group hover:border-cyberNeon transition-colors">
+                            <div>
+                                <span class="text-white font-bold">{{ c.cate_name }}</span>
+                                <span class="text-zinc-600 ml-2 font-mono">[{{ c.cate_code }}]</span>
+                            </div>
+                            <a href="/admin/category/delete/{{ c.id }}"
+                                class="text-cyberWarn border border-cyberWarn/20 px-2 py-1 rounded text-[10px] hover:bg-cyberWarn hover:text-black transition-all opacity-0 group-hover:opacity-100"
+                                onclick="return confirm('警告：若该节点下仍有存量资产，将无法注销。确定执行？')">注销</a>
+                        </li>
+                        {% else %}
+                        <li class="text-zinc-700 text-[10px] italic">暂无部署中的分类节点...</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="space-y-8">
+                <h3 class="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em]">// [B] 物资配置</h3>
+                <form action="/admin/product/add" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    <select name="category_id"
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none">
+                        {% for c in categories %}<option value="{{ c.id }}">{{ c.cate_name }}</option>{% endfor %}
+                    </select>
+                    <input type="text" name="title" placeholder="物资型号名称"
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none">
+                    <input type="text" name="badge" placeholder="识别标签"
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none">
+                    <textarea name="description" rows="3" placeholder="技战术说明..."
+                        class="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none"></textarea>
+                    <button
+                        class="w-full border border-cyberNeon text-cyberNeon py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-cyberNeon hover:text-black transition-all">广播投放</button>
+                </form>
+                <div class="mt-6 border-t border-zinc-800 pt-4">
+                    <h4 class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2.5">在库物资目录</h4>
+                    <ul class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        {% for p in products %}
+                        <li
+                            class="bg-zinc-950 border-l-2 border-cyberNeon p-2 rounded-r flex justify-between items-center text-xs">
+                            <span class="text-white truncate mr-2">{{ p.title }}</span>
+                            <a href="/admin/product/delete/{{ p.id }}"
+                                class="text-cyberWarn bg-red-950/10 hover:bg-cyberWarn hover:text-black border border-cyberWarn/30 px-2 py-1 rounded text-[10px] font-bold shrink-0 transition-all"
+                                onclick="return confirm('确定从序列卸载该资产？')">下线</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-cyberPanel border border-zinc-800 rounded p-5 flex flex-col justify-between">
+                <div>
+                    <div class="border-b border-zinc-800 pb-2.5 mb-4 flex justify-between items-center">
+                        <h3 class="text-xs font-black text-cyberNeon uppercase tracking-wider">[C] 简报发布 (News Log)</h3>
+                        <i class="fa-solid fa-bullhorn text-zinc-600 text-xs"></i>
+                    </div>
+
+                    <form action="/admin/news/add" method="POST" class="space-y-3">
+                        <input type="text" name="title" placeholder="简报标题" required
+                            class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white placeholder-zinc-700">
+                        <textarea name="content" rows="4" placeholder="核心简报密文内容..." required
+                            class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white placeholder-zinc-700"></textarea>
+                        <button type="submit"
+                            class="w-full border border-cyberNeon text-cyberNeon hover:bg-cyberNeon hover:text-black font-black py-2 rounded text-xs transition-colors">发布日志公告</button>
+                    </form>
+                </div>
+
+                <div class="mt-6 border-t border-zinc-800 pt-4">
+                    <h4 class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mb-2.5">历史日志序列</h4>
+                    <ul class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        {% for n in news %}
+                        <li
+                            class="bg-zinc-950 border-l-2 border-cyberWarn p-2 rounded-r flex justify-between items-center text-xs group">
+                            <div class="truncate mr-2">
+                                <span class="text-white font-bold block truncate">{{ n.title }}</span>
+                                <span class="text-[10px] text-zinc-600 font-mono mt-0.5">{{ n.created_at }}</span>
+                            </div>
+                            <a href="/admin/news/delete/{{ n.id }}"
+                                class="text-cyberWarn bg-red-950/10 hover:bg-cyberWarn hover:text-black border border-cyberWarn/30 px-2 py-1 rounded text-[10px] font-bold shrink-0 transition-all opacity-0 group-hover:opacity-100"
+                                onclick="return confirm('确定彻底抹除此条日志？')">抹除</a>
+                        </li>
+                        {% else %}
+                        <li class="text-[10px] text-zinc-700 italic text-center py-4">无历史简报记录</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </main>
+</body>
+
+</html>
